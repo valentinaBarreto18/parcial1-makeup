@@ -1,0 +1,70 @@
+# Configuraci�n de la aplicaci�n
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+
+# Configuraci�n de Spring
+spring:
+  application:
+    name: makeup-api
+  
+  # Configuraci�n R2DBC para PostgreSQL
+  r2dbc:
+    url: r2dbc:postgresql://localhost:5432/makeup_db
+    username: postgres
+    password: brandon123
+    pool:
+      initial-size: 10
+      max-size: 20
+      max-idle-time: 30m
+      validation-query: SELECT 1
+  
+  # Configuraci�n de la conexi�n tradicional (para migraciones)
+  datasource:
+    url: jdbc:postgresql://localhost:5432/makeup_db
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  
+  # Configuraci�n de Jackson para JSON
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+    deserialization:
+      fail-on-unknown-properties: false
+
+# Configuraci�n de logging
+logging:
+  level:
+    com.example.makeupapi: DEBUG
+    org.springframework.r2dbc: DEBUG
+    io.r2dbc.postgresql.QUERY: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/makeup-api.log
+
+# Configuraci�n de Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,env
+  endpoint:
+    health:
+      show-details: always
+  info:
+    env:
+      enabled: true
+
+# Informaci�n de la aplicaci�n
+info:
+  app:
+    name: Makeup API
+    description: API REST Reactiva para productos de maquillaje
+    version: 1.0.0
+    author: Tu Nombre
